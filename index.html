@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Wok — Chinese Kitchen by the Sea</title>
+<meta name="description" content="The Wok — a Chinese kitchen and cocktail bar by the sea. Dim sum, wok hei, roast duck and Sichuan cocktails." />
+<meta name="theme-color" content="#9e1233" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&family=Kalam:wght@700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <canvas class="embers" id="loaderEmbers"></canvas>
+  <div class="loader__logo">
+    <div class="logo logo--xl" aria-hidden="true"></div>
+    <p class="loader__sub">Chinese Kitchen</p>
+  </div>
+  <p class="loader__text">Firing up the wok<span>.</span><span>.</span><span>.</span></p>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo" aria-label="The Wok home"><div class="logo"></div></a>
+  <nav class="nav__links">
+    <a href="#home" data-sec="home" class="active">Home</a>
+    <a href="#cocktails" data-sec="cocktails">Cocktails</a>
+    <a href="#menu" data-sec="menu">Menu</a>
+    <a href="#kitchen" data-sec="kitchen">Kitchen</a>
+  </nav>
+  <div class="nav__cta">
+    <button class="btn-outline" data-open3d>Book in 3D</button>
+    <a href="#booking" class="btn-yellow">Book a table <i class="arr">→</i></a>
+  </div>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nav__progress" id="navProgress"></div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#home">Home</a><a href="#table">Set your table</a><a href="#kitchen">Kitchen</a><a href="#menu">Menu</a><a href="#cocktails">Cocktails</a><a href="#nights">Bar nights</a><a href="#booking" class="btn-yellow">Book a table →</a>
+</div>
+
+<main>
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero__glow"></div>
+  <div class="hero__copy">
+    <p class="eyebrow eyebrow--light"><span class="line"></span><span class="cn">镬<br>气</span> The Wok · Chinese kitchen by the sea</p>
+    <p class="hero__count"><b id="heroIdx">01</b> / 08 <span class="line"></span> <em id="heroCat">To start</em></p>
+    <h1 class="hero__title" id="heroTitle"><span class="w1">Truffle</span><span class="w2">Xiao Long Bao</span></h1>
+    <p class="hero__desc" id="heroDesc"></p>
+    <p class="hero__notes" id="heroNotes"></p>
+    <div class="hero__row">
+      <span class="vegmark" id="heroVeg"></span><span class="hero__price" id="heroPrice">₹595</span>
+      <button class="btn-white" id="viewDish">View the dish →</button>
+    </div>
+    <div class="hero__ctrl">
+      <button class="circ" id="prevDish" aria-label="Previous dish">←</button>
+      <div class="dashes" id="heroDashes"></div>
+      <button class="circ" id="nextDish" aria-label="Next dish">→</button>
+    </div>
+    <p class="hero__hint"><span class="ring"></span>Drag the table · tap the dish to see what's inside</p>
+  </div>
+  <div class="tablewrap" id="tableWrap">
+    <div class="splash" id="splash"></div>
+    <div class="table" id="heroTable">
+      <svg class="table__ring" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><path id="ringPath" d="M500,500 m-300,0 a300,300 0 1,1 600,0 a300,300 0 1,1 -600,0" /></defs>
+        <circle cx="500" cy="500" r="345" class="table__line" />
+        <circle cx="500" cy="500" r="250" class="table__line" />
+        <text><textPath href="#ringPath">BY THE SEA · FIRE &amp; SMOKE · THE WOK · BY THE SEA · FIRE &amp; SMOKE · THE WOK ·</textPath></text>
+      </svg>
+    </div>
+    <div class="ings" id="ings"></div>
+  </div>
+  <div class="opennow" id="openNow"><i></i><span>Open now · until 23:30</span></div>
+</section>
+
+<!-- ============ 2. SET YOUR OWN TABLE ============ -->
+<section class="sytable" id="table">
+  <div class="sytable__grid">
+    <div class="woodtable"><div class="woodtable__cloth" id="myTable"><p class="woodtable__empty">Tap <b>+</b> to place a dish</p></div></div>
+    <div class="sytable__list">
+      <h2 class="h-anton red">Set your own<br>table</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="dishlist" id="dishList"></div>
+    </div>
+    <aside class="ticket" id="ticket">
+      <div class="ticket__head">
+        <p class="ticket__count"><span class="line"></span><b id="tCount">0</b> items</p>
+        <h3>Your table</h3>
+        <button class="ticket__clear" id="tClear">Clear table</button>
+      </div>
+      <div class="ticket__lines" id="tLines"><p class="ticket__empty">Your table is empty. Add a dish.</p></div>
+      <div class="ticket__foot">
+        <div class="ticket__total"><span>Total</span><b id="tTotal">₹0</b></div>
+        <button class="btn-yellow btn-wide" id="orderWithBooking">Order with my booking <i class="arr">→</i></button>
+      </div>
+    </aside>
+  </div>
+  <div class="cravings">
+    <p class="cravings__title"><span class="line"></span>Choose by <em>craving</em></p>
+    <div class="cravings__row" id="cravings"></div>
+  </div>
+</section>
+
+<!-- ============ 3. KITCHEN ============ -->
+<section class="kitchen" id="kitchen">
+  <div class="kitchen__media media-fire" data-video="kitchen">
+    <div class="kitchen__copy">
+      <p class="eyebrow eyebrow--yellow"><span class="line"></span>The kitchen</p>
+      <h2 class="h-anton">Clean flavours, fierce fire,<br><span class="yellow">honest</span> ingredients</h2>
+      <p>No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves — filmed live on our line.</p>
+      <a href="#menu" class="btn-glass">See the menu →</a>
+      <p class="kitchen__cap"><b>01</b> Full flame · live from the line</p>
+    </div>
+  </div>
+  <div class="combos" id="combos"></div>
+</section>
+
+<!-- ============ 4. DINING STRIPS ============ -->
+<section class="dining" id="dining">
+  <p class="eyebrow eyebrow--center"><span class="line"></span>Food &amp; drinks<span class="line"></span></p>
+  <h2 class="h-anton center"><span class="red-d">Dining at</span> <span class="red">The Wok</span></h2>
+  <p class="lead center">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+  <div class="strips" id="strips"></div>
+</section>
+
+<!-- ============ 5. MENU BOOK ============ -->
+<section class="menubook" id="menu">
+  <div class="menubook__pin">
+    <div class="menubook__bgcn" aria-hidden="true">菜单</div>
+    <p class="eyebrow eyebrow--center"><span class="line"></span>The menu<span class="line"></span></p>
+    <h2 class="h-anton center"><span class="red">Open the</span> <span class="yellow">book</span></h2>
+    <div class="bookstage" id="bookStage">
+      <div class="book" id="book"></div>
+    </div>
+    <div class="chips">
+      <button class="circ circ--red" id="bookPrev" aria-label="Previous page">←</button>
+      <div class="chips__row" id="bookChips"></div>
+      <button class="circ circ--red" id="bookNext" aria-label="Next page">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. BOOKING ============ -->
+<section class="booking" id="booking">
+  <div class="bcard">
+    <div class="bcard__photo" id="bPhotos">
+      <div class="bticket" id="bTicket">
+        <p class="bticket__k">Your table</p>
+        <div class="bticket__rows">
+          <p><span>Date</span><b id="tkDate">—</b></p>
+          <p><span>Time</span><b id="tkTime">—</b></p>
+          <p><span>Guests</span><b id="tkGuests">2</b></p>
+          <p><span>Seat</span><b id="tkSeat">—</b></p>
+        </div>
+        <div class="bticket__stamp" id="tkStamp">Requested</div>
+      </div>
+    </div>
+    <form class="bcard__form" id="bookForm" novalidate>
+      <h2 class="h-wide">Book a <span class="yellow">table.</span></h2>
+      <p class="bcard__k">Reservations · usually confirmed in 10 min</p>
+      <label class="flabel">Date</label>
+      <div class="chiprow" id="bDates"></div>
+      <label class="flabel">Time</label>
+      <div class="chiprow" id="bTimes"></div>
+      <label class="flabel">Seat zone</label>
+      <div class="zones" id="bZones"></div>
+      <div class="frow">
+        <div><label class="flabel">Guests</label>
+          <div class="stepper"><button type="button" id="gMinus">−</button><b id="gVal">2</b><button type="button" id="gPlus">+</button></div></div>
+        <div class="grow"><label class="flabel" for="bName">Name</label><input id="bName" placeholder="Your name" autocomplete="name" /></div>
+        <div class="grow"><label class="flabel" for="bPhone">Phone</label><input id="bPhone" placeholder="+91" inputmode="tel" autocomplete="tel" /></div>
+      </div>
+      <p class="preorder" id="preorder" hidden></p>
+      <p class="ferr" id="bErr"></p>
+      <button class="btn-yellow btn-wide" type="submit">Request my table <i class="arr">→</i></button>
+      <button class="btn-outline btn-wide" type="button" data-open3d>Book in 3D view</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 7. COCKTAIL REEL ============ -->
+<section class="reel" id="cocktails">
+  <div class="reel__pin">
+    <div class="jelly" id="jelly">
+      <svg id="jellySvg" preserveAspectRatio="none">
+        <path id="jellyBand" class="jelly__band" />
+        <path id="jellyPath" fill="none" stroke="none" />
+        <text class="jelly__text"><textPath href="#jellyPath" id="jellyText"></textPath></text>
+      </svg>
+    </div>
+    <div class="reel__head">
+      <p class="eyebrow eyebrow--red">The cocktail bar of The Wok</p>
+      <h2 class="reel__title"><span class="type" id="typeWord">Dangerously</span><span class="caret"></span><br><span>Delicious.</span></h2>
+    </div>
+    <div class="reel__track" id="reelTrack"></div>
+    <div class="reel__bar"><span>Scroll →</span><i><b id="reelFill"></b></i><em id="reelCount">01 / 08</em></div>
+  </div>
+</section>
+
+<!-- ============ 8. OFFERS ============ -->
+<section class="offers" id="offers">
+  <div class="offers__card">
+    <div class="offers__slides" id="offerSlides"></div>
+    <button class="offers__arr l" id="offPrev" aria-label="Previous offer">‹</button>
+    <button class="offers__arr r" id="offNext" aria-label="Next offer">›</button>
+  </div>
+  <div class="offers__dots" id="offDots"></div>
+</section>
+
+<!-- ============ 9. NIGHTS ============ -->
+<section class="nights" id="nights">
+  <div class="nights__box">
+    <div class="nights__head">
+      <p class="eyebrow eyebrow--yellow">At the bar this week</p>
+      <h2 class="h-wide">Every night has a mood.</h2>
+    </div>
+    <div class="nights__viewport"><div class="nights__track" id="nightsTrack"></div></div>
+  </div>
+</section>
+
+<!-- ============ 10. FIRE & STEAM ============ -->
+<section class="fs" id="firesteam">
+  <div class="outline-marquee" data-dir="1"><div class="om__inner">
+    <span class="fill-grad">Fire &amp; Steam</span><i>✦</i><span>Wok Hei</span><i>✦</i><span class="fill-red">Dim Sum</span><i>✦</i><span class="fill-grad">Fire &amp; Steam</span><i>✦</i><span>Wok Hei</span><i>✦</i><span class="fill-red">Dim Sum</span><i>✦</i>
+  </div></div>
+  <div class="fs__frame" id="fsFrame">
+    <div class="fs__layer fs__steam media-steam" data-video="steam"></div>
+    <div class="fs__layer fs__fire media-fire" data-video="fire" id="fsFire"></div>
+    <div class="fs__center">
+      <h2>Two stations.<br><span class="yellow">One kitchen.</span></h2>
+      <p>Watch both stations fire up from your table.</p>
+      <a class="btn-yellow" href="#booking">Book a reservation →</a>
+    </div>
+    <div class="fs__card">
+      <p class="k">Tonight · from 6 PM</p>
+      <p class="t">Pick your seat in 3D</p>
+      <button class="btn-white" data-open3d>Explore the venue →</button>
+    </div>
+    <div class="fs__lab fs__lab--l"><em>02</em><b>Fire</b><span>Wok hei at 400°</span></div>
+    <div class="fs__lab fs__lab--r"><em>03</em><b>Steam</b><span>Bamboo, slow &amp; soft</span></div>
+    <div class="fs__handle" id="fsHandle"><span>← →</span></div>
+  </div>
+  <div class="outline-marquee" data-dir="-1"><div class="om__inner">
+    <span>Flame,</span><span class="fill-red">Made to order</span><i>✦</i><span class="fill-grad">Since the first flame</span><i>✦</i><span>Flame,</span><span class="fill-red">Made to order</span><i>✦</i><span class="fill-grad">Since the first flame</span><i>✦</i>
+  </div></div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__box">
+    <div class="footer__top">
+      <h2 class="h-wide">Let's<br>Raise a <span class="yellow">Glass</span><br>Together.</h2>
+      <div class="footer__logo"><div class="logo logo--white"></div><p>Bar &amp; Kitchen</p></div>
+    </div>
+    <div class="footer__cols">
+      <div><h4>Explore</h4><a href="#menu">Food menu</a><a href="#cocktails">Drinks</a><a href="#nights">Events</a><a href="#offers">Offers</a></div>
+      <div><h4>Reservations</h4><a href="#booking">Book a table</a><a href="#" data-open3d>Book in 3D view</a><a href="#table">Pre-order</a><a href="#">Photo credits</a></div>
+      <div><h4>Find us</h4><p id="fAddr"></p><p><a id="fMail"></a></p><p id="fPhone"></p><p>Instagram ↗</p></div>
+      <div><h4>Hours</h4><div id="fHours"></div></div>
+    </div>
+    <div class="footer__bot"><span>© <span id="yr"></span> The Wok · Bar &amp; Kitchen. All rights reserved.</span><span>Please drink responsibly.</span></div>
+  </div>
+</footer>
+
+<!-- bottom ticker -->
+<div class="ticker" aria-hidden="true"><div class="ticker__inner" id="ticker"></div></div>
+
+<!-- 3D seat picker -->
+<div class="modal3d" id="modal3d" hidden>
+  <div class="modal3d__box">
+    <button class="modal3d__x" id="close3d" aria-label="Close">×</button>
+    <p class="eyebrow eyebrow--yellow">Book in 3D</p>
+    <h3 class="h-wide">Pick your seat.</h3>
+    <p class="modal3d__hint">Drag to orbit · tap a zone</p>
+    <div class="venue" id="venue"><div class="venue__floor" id="venueFloor"></div></div>
+    <div class="modal3d__foot"><span id="v3dPick">No zone selected</span><button class="btn-yellow" id="v3dGo">Use this seat →</button></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
